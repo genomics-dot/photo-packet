@@ -15,7 +15,11 @@ async function check(engine, width) {
     page.on("request", req => {
       if (/^https?:/.test(req.url())) requests.push(req.url());
     });
-    await page.context().setOffline(true);
+    // Block network transports while allowing local blob URLs used by the editor.
+    await page.context().route(/^https?:\/\//, route => route.abort("internetdisconnected"));
+    page.on("console", msg => {
+      if (msg.type() === "error") console.error(engine.name(), msg.text());
+    });
     await page.getByText("Try an example").click();
     await page.getByLabel("Caption for photo 3").waitFor();
     await page.getByLabel("Caption for photo 1").fill("書類 — créance");
@@ -24,7 +28,7 @@ async function check(engine, width) {
     const exportButton = page.getByText("Create PDF",{exact:true});
     await exportButton.click();
     const download = page.getByText("Download PDF",{exact:true});
-    await download.waitFor();
+    await download.waitFor({timeout:12000}).catch(async error => { throw new Error((await page.locator("#status").innerText()) + "\n" + error.message); });
     const [file] = await Promise.all([page.waitForEvent("download"),download.click()]);
     const stream = await file.createReadStream();
     const chunks=[];
