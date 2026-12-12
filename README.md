@@ -1,6 +1,6 @@
 # Photo Packet
 
-[Open Photo Packet](https://genomics-dot.github.io/photo-packet/) on your phone or computer. Turn photos into a captioned PDF under a file-size limit. Try the built-in three-receipt example before choosing any personal photos.
+[Open Photo Packet](https://genomics-dot.github.io/photo-packet/) on your phone or computer. Turn photos into a captioned PDF under a file-size limit. [View the two-page sample PDF](examples/moving-expenses.pdf) to see three captioned receipts, or choose **Try an example** in the app to edit the same packet.
 
 For a move-in walkthrough, put a room and an observation under each photo. For a repair request, put an overview and a close-up on the same page. For expenses, label each receipt before exporting.
 
