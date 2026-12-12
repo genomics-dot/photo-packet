@@ -15,3 +15,9 @@ jobs:
       - run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /dev/null 2>&1 &
           node tests/browser.cjs
+          node tests/export-example.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: example-packet
+          path: examples/moving-expenses.pdf
+          retention-days: 1
