@@ -1,0 +1,23 @@
+name: Report a Photo Packet problem
+description: Describe a problem importing photos or making a PDF.
+body:
+  - type: markdown
+    attributes:
+      value: Reports are public. Leave personal photos, captions and addresses out. You can use the built-in sample to reproduce a problem.
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened?
+      description: Which step did you take, what did you expect, and what appeared?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: For example, Safari on iPhone
+  - type: input
+    id: settings
+    attributes:
+      label: Photos and export settings
+      placeholder: For example, 6 JPG photos, 2 per page, 1 MB limit
